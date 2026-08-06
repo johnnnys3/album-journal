@@ -5,6 +5,8 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
+import Link from "next/link";
+
 
 export default function Home() {
   const [search, setSearch] = useState("");
@@ -30,6 +32,7 @@ export default function Home() {
       ;
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
         {filteredAlbums.map((album) => (
+        <Link key={album.id} href={`/album/${album.id}`}>
           <Card key={album.id} className="p-4">
             <Image
               src={album.coverUrl}
@@ -51,9 +54,13 @@ export default function Home() {
               ))}
             </div>
           </Card>
+        </Link>
         ))}
       </div>
       ;
+
+  
+    
     </main>
   );
 }
