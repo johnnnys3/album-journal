@@ -1,5 +1,5 @@
 "use client";
-import { albums } from "@/lib/album";
+import { albums, filterAlbums } from "@/lib/album";
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -9,11 +9,7 @@ import Image from "next/image";
 export default function Home() {
   const [search, setSearch] = useState("");
 
-  const filteredAlbums = albums.filter(
-    (album) =>
-      album.title.toLowerCase().includes(search.toLowerCase()) ||
-      album.artist.toLowerCase().includes(search.toLowerCase()),
-  );
+  const filteredAlbums = filterAlbums(albums, search);
 
   return (
     <main className="p-8 max-w-5xl mx-auto">
@@ -27,7 +23,6 @@ export default function Home() {
         onChange={(e) => setSearch(e.target.value)}
         className="mb-6"
       />
-      ;
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
         {filteredAlbums.map((album) => (
           <Card key={album.id} className="p-4">
@@ -53,7 +48,6 @@ export default function Home() {
           </Card>
         ))}
       </div>
-      ;
     </main>
   );
 }
