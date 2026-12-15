@@ -77,3 +77,14 @@ export const albums: Album[] = [
     tags: ["Afrobeats", "R&B"],
   },
 ];
+
+/** Case-insensitive match of `query` against an album's title or artist. */
+export function filterAlbums(list: Album[], query: string): Album[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return list;
+  return list.filter(
+    (album) =>
+      album.title.toLowerCase().includes(q) ||
+      album.artist.toLowerCase().includes(q),
+  );
+}
